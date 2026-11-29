@@ -1,0 +1,103 @@
+﻿\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{url}
+\pgfplotsset{compat=1.18}
+\title{B3: Predicting Star Ratings of E-Commerce Clothing Reviews}
+\author{\IEEEauthorblockN{Ifrah}\IEEEauthorblockA{Roll No. 70175879 \\ Section B \\ University of Lahore \\ Repository: \url{https://github.com/ifrahsiddiqui310/Ai-Assignment-1}}}
+\begin{document}
+\maketitle
+\section{Introduction}
+Online clothing reviews combine star ratings with useful text and product metadata. We compare text and structured predictors and examine whether grouping adjacent stars creates a more useful sentiment signal.
+\section{Problem Statement}
+Given a review and available reviewer/product attributes, predict an ordinal rating $y\in\{1,2,3,4,5\}$. Macro-F1 is the main selection measure because ratings are imbalanced; accuracy, weighted-F1, per-class recall, and ordinal MAE are also reported.
+\section{Dataset Used}
+The Women’s E-Commerce Clothing Reviews dataset was downloaded from Kaggle [1]. Each row contains an age, review title/body, rating, feedback count, product division/department/class, and a contemporaneous recommendation flag. The Kaggle source lists CC0: Public Domain. No `Recommended IND` value is used as a predictor because it is recorded at the time of rating. Empty review bodies were dropped; title and body were merged, with missing titles treated as empty strings.
+\section{Dataset Statistics}
+\begin{table}[t]
+\caption{Cleaned data and split}
+\centering\scriptsize
+\begin{tabular}{lr}\toprule
+Property & Value \\\midrule
+Raw / cleaned reviews & 23,486 / 22,641 \\
+Empty review bodies removed & 845 \\
+Predictors: text / numeric / categorical & 1 / 3 / 3 \\
+Ratings 1 / 2 / 3 / 4 / 5 & 821 / 1,549 / 2,823 / 4,908 / 12,540 \\
+Train / validation / test & 15,848 / 3,396 / 3,397 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=10pt,width=0.95\columnwidth,height=4.0cm,xlabel={Rating (stars)},ylabel={Reviews},xtick={1,2,3,4,5},ymin=0,ymax=14000]
+\addplot coordinates {(1,821) (2,1549) (3,2823) (4,4908) (5,12540)};
+\end{axis}
+\end{tikzpicture}
+\caption{Rating distribution after dropping empty review bodies.}
+\end{figure}
+\section{Methodology}
+\subsection{Learning Setting}
+We compare multinomial Logistic Regression, Linear SVM, and Random Forest. The combined pipeline uses word uni/bi-gram TF-IDF (8,000 maximum features, `min\_df=2`), age, $\log(1+$ feedback count$)$, review length, and one-hot division/department/class. `Recommended IND` and item identifiers are excluded.
+\subsection{Data Split Approach}
+A stratified 70/15/15 split uses seed 42 and disjoint row indices. Imputation, scaling, TF-IDF vocabulary, and one-hot categories are fitted on the training split. Validation macro-F1 selects the model; the test split is reserved for final comparisons, ablations, and 3-class evaluation.
+\subsection{Parameter Settings}
+\begin{table}[t]
+\caption{Model settings}
+\centering\scriptsize
+\begin{tabular}{lll}\toprule
+Model & Settings & Class-weight comparison \\\midrule
+Logistic Regression & $C=1$, max iter 500, tol .001 & none / balanced \\
+Linear SVM & $C=1$ & none / balanced \\
+Random Forest & 120 trees, depth 28, leaf 2 & balanced\_subsample \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Results and Analysis}
+\begin{table}[t]
+\caption{Final five-class test metrics}
+\centering\scriptsize
+\begin{tabular}{lrrrr}\toprule
+Model & Acc. & Macro-F1 & Weighted-F1 & Ord. MAE \\\midrule
+LR, no weights & .6482 & .4139 & .6177 & .4457 \\
+LR, balanced & .6235 & .4797 & .6358 & .4639 \\
+SVM, no weights & .6426 & .4434 & .6254 & .4613 \\
+SVM, balanced & .6270 & .4465 & .6246 & .4775 \\
+RF, balanced subsample & .6055 & .4115 & .5905 & .5099 \\
+\bottomrule\end{tabular}
+\end{table}
+Validation macro-F1 selected balanced Logistic Regression (0.4792). Class weighting raised test macro-F1 from .4139 to .4797 for LR and from .4434 to .4465 for SVM, while lowering accuracy. The selected model’s per-class recall for ratings 1--5 was .4715, .3405, .4363, .4763, and .7682.
+\begin{table}[t]
+\caption{Same-test feature ablation}
+\centering\scriptsize
+\begin{tabular}{lrrrr}\toprule
+Features & Acc. & Macro-F1 & Weighted-F1 & Ord. MAE \\\midrule
+Structured only & .2785 & .2036 & .3190 & 1.4943 \\
+Text only & .6267 & .4825 & .6380 & .4657 \\
+Combined & .6235 & .4797 & .6358 & .4639 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[t]
+\caption{Selected model confusion matrix (true rows, predicted columns)}
+\centering\scriptsize
+\begin{tabular}{c|rrrrr}\toprule
+ & 1 & 2 & 3 & 4 & 5 \\\midrule
+1 & 58 & 39 & 25 & 0 & 1 \\
+2 & 41 & 79 & 92 & 17 & 3 \\
+3 & 35 & 100 & 185 & 86 & 18 \\
+4 & 12 & 43 & 121 & 351 & 210 \\
+5 & 14 & 23 & 38 & 361 & 1,445 \\
+\bottomrule\end{tabular}
+\end{table}
+Ratings 4 and 5 are most often confused with each other (571 cross-confusions); this is consistent with neighboring positive labels being ambiguous, alongside the majority-class skew. Structured inputs did not improve macro-F1 over text alone (combined was .0028 lower). Reframing as negative (1--2), neutral (3), positive (4--5) yielded accuracy .8110, macro-F1 .6491, and weighted-F1 .8261, offering a coarser business signal.
+
+Three test errors illustrate ambiguity: (1) a comfort-focused 5-star review predicted 4; (2) a strongly positive 4-star dress review predicted 5; (3) a 2-star review criticizing sheerness while praising style/fabric predicted 4. No direct contact details were present in the displayed excerpts; the notebook masks phone numbers and e-mail addresses.
+\section{Conclusion}
+Balanced Logistic Regression improved minority-rating F1 but reduced accuracy, and structured features did not outperform text alone. Grouping stars into three sentiment classes improved the macro-F1 comparison, though it loses rating detail.
+\section*{AI Use Disclosure}
+I used OpenAI Codex (GPT-6) for requirements interpretation, repository setup, original code and notebook drafting, debugging, and report-source wording. AI-assisted parts include project documentation and data instructions; all Markdown and code in the A1 and B3 notebooks and analysis scripts; and the A1 and B3 report-source drafts. The A1 and B3 analysis scripts were executed in local Python 3.14.7; saved notebook outputs and SVG figures reflect those runs. I have not independently reviewed or rerun either notebook in a Jupyter kernel, and that review remains necessary before submission. I remain responsible for reviewing, understanding, and verifying all submitted work and for correcting any errors.
+\begin{thebibliography}{1}
+\bibitem{dataset} nicapotato, ``Women’s E-Commerce Clothing Reviews,'' Kaggle, https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews.
+\end{thebibliography}
+\end{document}

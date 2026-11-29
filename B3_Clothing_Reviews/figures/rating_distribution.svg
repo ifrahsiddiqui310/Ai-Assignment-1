@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440">
+<rect width="100%" height="100%" fill="white"/>
+<text x="410.0" y="26" text-anchor="middle" font-family="Arial" font-size="18">Rating distribution</text>
+<rect x="105.0" y="346.3" width="88.0" height="18.7" fill="#4477AA"/>
+<text x="149.0" y="341.3" text-anchor="middle" font-family="Arial" font-size="11">821.0</text>
+<text x="149.0" y="385" text-anchor="middle" font-family="Arial" font-size="11">1</text>
+<rect x="225.0" y="329.8" width="88.0" height="35.2" fill="#4477AA"/>
+<text x="269.0" y="324.8" text-anchor="middle" font-family="Arial" font-size="11">1549.0</text>
+<text x="269.0" y="385" text-anchor="middle" font-family="Arial" font-size="11">2</text>
+<rect x="345.0" y="300.8" width="88.0" height="64.2" fill="#4477AA"/>
+<text x="389.0" y="295.8" text-anchor="middle" font-family="Arial" font-size="11">2823.0</text>
+<text x="389.0" y="385" text-anchor="middle" font-family="Arial" font-size="11">3</text>
+<rect x="465.0" y="253.5" width="88.0" height="111.5" fill="#4477AA"/>
+<text x="509.0" y="248.5" text-anchor="middle" font-family="Arial" font-size="11">4908.0</text>
+<text x="509.0" y="385" text-anchor="middle" font-family="Arial" font-size="11">4</text>
+<rect x="585.0" y="80.0" width="88.0" height="285.0" fill="#4477AA"/>
+<text x="629.0" y="75.0" text-anchor="middle" font-family="Arial" font-size="11">12540.0</text>
+<text x="629.0" y="385" text-anchor="middle" font-family="Arial" font-size="11">5</text>
+<line x1="95" y1="365" x2="735" y2="365" stroke="black"/>
+<text x="410" y="425" text-anchor="middle" font-family="Arial" font-size="13">Rating (stars)</text>
+</svg>
