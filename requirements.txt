@@ -1,0 +1,12 @@
+﻿# Direct Python dependencies for the assignment notebooks
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+jupyter
+ipykernel
+torch
+torchvision
+nltk
+Pillow

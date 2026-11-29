@@ -1,0 +1,84 @@
+﻿\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{url}
+\pgfplotsset{compat=1.18}
+\title{A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}
+\author{\IEEEauthorblockN{Ifrah}\IEEEauthorblockA{Roll No. 70175879 \\ Section B \\ University of Lahore \\ Repository: \url{https://github.com/ifrahsiddiqui310/Ai-Assignment-1}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This work evaluates binary classifiers for detecting malignant breast tumours from nucleus measurements. RBF SVM achieved the best five-fold cross-validation malignant F1 (0.9674); a training-only operating threshold produced 0.9762 malignant recall on the held-out test set at a measurable false-positive cost.
+\end{abstract}
+\section{Introduction}
+Screening models should identify malignancies while making their false-alarm trade-off visible. We compare a linear baseline with nonlinear classifiers and report malignant-class metrics because missed malignancies are costly.
+\section{Problem Statement}
+Given a 30-dimensional vector of cell-nucleus measurements, learn a supervised binary classifier for benign versus malignant diagnosis. Malignant is the positive class; evaluation includes F1, recall and ROC-AUC, with a threshold study targeting at least 0.95 malignant recall.
+\section{Dataset Used}
+We use the Wisconsin Diagnostic Breast Cancer data distributed by scikit-learn (569 observations, 30 real-valued features) and documented by the UCI Machine Learning Repository \cite{uci,sklearn}. The UCI record is available at \url{https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic} under CC BY 4.0. The packaged target is recoded from 0=malignant, 1=benign to 1=malignant, 0=benign. No rows were removed; no feature values were missing.
+\section{Dataset Statistics}
+\begin{table}[t]
+\caption{Dataset and split statistics}
+\centering\small
+\begin{tabular}{lr}\toprule
+Property & Value \\\midrule
+Samples / numeric features & 569 / 30 \\
+Benign / malignant & 357 / 212 \\
+Missing / duplicate rows & 0 / 0 \\
+Train / test (stratified) & 455 / 114 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=18pt,width=0.95\columnwidth,height=4.1cm,ylabel={Samples},xlabel={Diagnosis},symbolic x coords={Benign,Malignant},xtick=data,ymin=0,ymax=400,nodes near coords]
+\addplot coordinates {(Benign,357) (Malignant,212)};
+\end{axis}
+\end{tikzpicture}
+\caption{Class counts; malignant is treated as positive.}
+\end{figure}
+\section{Methodology}
+\subsection{Learning Setting}
+We compare Logistic Regression, RBF SVM, and a 300-tree Random Forest. Scaling is fitted within pipelines for the first two models. Random Forest uses balanced class weights.
+\subsection{Data Split Approach}
+A stratified 80/20 split uses seed 42. Model selection uses five-fold stratified CV on training data only. The threshold is selected from out-of-fold training decision scores, then applied to the untouched test set.
+\subsection{Parameter Settings}
+Logistic Regression searched $C\in\{0.01,0.1,1,10,100\}$ and selected $C=1$. RBF SVM searched $C\in\{0.1,1,10,100\}$ and $\gamma\in\{\text{scale},0.01,0.1\}$, selecting $C=10$, $\gamma=\text{scale}$. Random Forest used 300 trees, balanced class weights, and seed 42.
+\begin{table}[t]
+\caption{Search ranges and selected settings}
+\centering\scriptsize
+\begin{tabular}{lll}\toprule
+Model & Search range & Selected \\\midrule
+Logistic Regression & $C\in\{.01,.1,1,10,100\}$ & $C=1$ \\
+RBF SVM & $C\in\{.1,1,10,100\}$; $\gamma\in\{scale,.01,.1\}$ & $C=10$, $\gamma=scale$ \\
+Random Forest & 300 trees; balanced weights & 300 trees; balanced \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Results and Analysis}
+\begin{table}[t]
+\caption{Five-fold training CV F1 and held-out test metrics (malignant positive)}
+\centering\scriptsize
+\begin{tabular}{lrrrrrr}\toprule
+Model & CV F1$\pm$SD & Acc. & Prec. & Rec. & F1 & AUC \\\midrule
+Logistic Reg. & .9640$\pm$.0207 & .9649 & .9750 & .9286 & .9512 & .9960 \\
+RBF SVM & .9674$\pm$.0114 & .9737 & 1.0000 & .9286 & .9630 & .9927 \\
+Random Forest & .9500$\pm$.0201 & .9737 & 1.0000 & .9286 & .9630 & .9980 \\
+\bottomrule\end{tabular}
+\end{table}
+RBF SVM has the strongest mean CV malignant F1. Accuracy alone obscures the distinction between a missed malignancy and a false alarm. Its default test confusion matrix has 3 false negatives and 0 false positives. An out-of-fold threshold of $-1.1306$ gave training OOF recall 0.9941; on test it yielded recall 0.9762, precision 0.7455, and F1 0.8454, with 1 false negative and 14 false positives. Precision fell by 25.45 percentage points versus the default operating point. The threshold was not selected on test data.
+
+Standardized Logistic Regression coefficients rank `worst texture`, `radius error`, and `worst symmetry` highest by absolute magnitude in this run. Greedy pruning at $|r|>0.95$ retained 24 features; fixed-$C$ CV F1 changed from $0.9640\pm0.0207$ to $0.9603\pm0.0257$, a small decrease. See the notebook for the correlation map and ROC curve.
+\section{Conclusion}
+RBF SVM gave the best cross-validated malignant F1, while the higher-recall operating point substantially increased false alarms. Correlation pruning caused only a small CV F1 decrease in this experiment.
+\section*{AI Use Disclosure}
+I used OpenAI Codex (GPT-6) for requirements interpretation, repository setup, original coding assistance, debugging, notebook organization, and report-source wording. AI-assisted material includes the root README and project documentation; the task data instructions; all Markdown and execution code in A1\_notebook.ipynb; A1 analysis script; and this report source. The A1 script was executed in the available local Python 3.14.7 environment, and its output and SVG figures were saved with the notebook. The student has not yet independently reviewed or rerun the notebook in a Jupyter kernel; this review and confirmation that the student can explain the work are still required before submission. I remain responsible for reviewing, understanding, and verifying all submitted work and for correcting any errors.
+\begin{thebibliography}{2}
+\bibitem{uci} W. Nick Street, W. H. Wolberg, and O. L. Mangasarian, ``Breast Cancer Wisconsin (Diagnostic) Data Set,'' UCI Machine Learning Repository, 1993, doi:10.24432/C5DW2B.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
+
+
