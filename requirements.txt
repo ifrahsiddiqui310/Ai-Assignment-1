@@ -1,4 +1,4 @@
-﻿# Direct Python dependencies for the assignment notebooks
+ï»¿# Direct Python dependencies for the assignment notebooks
 numpy
 pandas
 scikit-learn
@@ -10,3 +10,4 @@ torch
 torchvision
 nltk
 Pillow
+tqdm
