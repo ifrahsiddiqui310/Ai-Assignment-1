@@ -20,10 +20,11 @@ Selected graded tasks: **A1**, **B3**, and **C3**.
 
 ## Environment and running
 
-The course requests Python 3.11. Install direct dependencies from `requirements.txt`, then open each `.ipynb` in Jupyter and run top to bottom. A1 and B3 analysis scripts were executed locally in Python 3.14.7; their notebooks contain captured outputs and the task folders contain generated SVG figures. The notebooks still need independent execution and review in a Jupyter kernel.
+The course requests Python 3.11. Install direct dependencies from `requirements.txt`, then open each `.ipynb` in Jupyter and run top to bottom. A1 and B3 analysis scripts were executed locally in Python 3.14.7; their notebooks contain captured outputs and the task folders contain generated SVG figures. Both notebooks have been executed in Jupyter kernels here; the student must independently review the code and outputs before submission.
 
 B3 uses the Kaggle CSV in its task data folder; raw data are excluded from Git. C3 requires Flickr8k and GPU compute in Google Colab or Kaggle. Keep raw data, feature caches, and model weights out of Git.
 
 ## AI disclosure and project status
 
-See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md). A1 and B3 have executed analysis scripts, saved notebook outputs, and editable report sources; report PDFs are pending. C3 implementation, final PDFs, and GitHub publication remain incomplete. Do not treat saved captured output as a substitute for student review.
+See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md). A1 and B3 have Jupyter-executed notebooks, saved figures, and two-page report PDFs. C3 remains blocked because the supplied `Data.zip` cannot be opened as a complete ZIP archive and no GPU runtime link is present. GitHub publication remains incomplete. Do not treat saved output as a substitute for student review.
+

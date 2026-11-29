@@ -1,5 +1,6 @@
-﻿\documentclass[conference]{IEEEtran}
+﻿\documentclass[a4paper,conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
+\usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -15,7 +16,7 @@ Online clothing reviews combine star ratings with useful text and product metada
 \section{Problem Statement}
 Given a review and available reviewer/product attributes, predict an ordinal rating $y\in\{1,2,3,4,5\}$. Macro-F1 is the main selection measure because ratings are imbalanced; accuracy, weighted-F1, per-class recall, and ordinal MAE are also reported.
 \section{Dataset Used}
-The Women’s E-Commerce Clothing Reviews dataset was downloaded from Kaggle [1]. Each row contains an age, review title/body, rating, feedback count, product division/department/class, and a contemporaneous recommendation flag. The Kaggle source lists CC0: Public Domain. No `Recommended IND` value is used as a predictor because it is recorded at the time of rating. Empty review bodies were dropped; title and body were merged, with missing titles treated as empty strings.
+The Women’s E-Commerce Clothing Reviews dataset was downloaded from Kaggle [1]. Each row contains an age, review title/body, rating, feedback count, product division/department/class, and a contemporaneous recommendation flag. The Kaggle source lists CC0: Public Domain. No \texttt{Recommended IND} value is used as a predictor because it is recorded at the time of rating. Empty review bodies were dropped; title and body were merged, with missing titles treated as empty strings.
 \section{Dataset Statistics}
 \begin{table}[t]
 \caption{Cleaned data and split}
@@ -40,7 +41,7 @@ Train / validation / test & 15,848 / 3,396 / 3,397 \\
 \end{figure}
 \section{Methodology}
 \subsection{Learning Setting}
-We compare multinomial Logistic Regression, Linear SVM, and Random Forest. The combined pipeline uses word uni/bi-gram TF-IDF (8,000 maximum features, `min\_df=2`), age, $\log(1+$ feedback count$)$, review length, and one-hot division/department/class. `Recommended IND` and item identifiers are excluded.
+We compare multinomial Logistic Regression, Linear SVM, and Random Forest. The combined pipeline uses word uni/bi-gram TF-IDF (8,000 maximum features, \texttt{min\_df=2}), age, $\log(1+$ feedback count$)$, review length, and one-hot division/department/class. \texttt{Recommended IND} and item identifiers are excluded.
 \subsection{Data Split Approach}
 A stratified 70/15/15 split uses seed 42 and disjoint row indices. Imputation, scaling, TF-IDF vocabulary, and one-hot categories are fitted on the training split. Validation macro-F1 selects the model; the test split is reserved for final comparisons, ablations, and 3-class evaluation.
 \subsection{Parameter Settings}
@@ -96,8 +97,10 @@ Three test errors illustrate ambiguity: (1) a comfort-focused 5-star review pred
 \section{Conclusion}
 Balanced Logistic Regression improved minority-rating F1 but reduced accuracy, and structured features did not outperform text alone. Grouping stars into three sentiment classes improved the macro-F1 comparison, though it loses rating detail.
 \section*{AI Use Disclosure}
-I used OpenAI Codex (GPT-6) for requirements interpretation, repository setup, original code and notebook drafting, debugging, and report-source wording. AI-assisted parts include project documentation and data instructions; all Markdown and code in the A1 and B3 notebooks and analysis scripts; and the A1 and B3 report-source drafts. The A1 and B3 analysis scripts were executed in local Python 3.14.7; saved notebook outputs and SVG figures reflect those runs. I have not independently reviewed or rerun either notebook in a Jupyter kernel, and that review remains necessary before submission. I remain responsible for reviewing, understanding, and verifying all submitted work and for correcting any errors.
+I used OpenAI Codex (GPT-6) for requirements interpretation, repository setup, original code and notebook drafting, debugging, and report-source wording. AI-assisted parts include project documentation and data instructions; all Markdown and code in the A1 and B3 notebooks and analysis scripts; and the A1 and B3 report-source drafts. The A1 and B3 analysis scripts and notebooks were executed locally in Python 3.14.7 using Jupyter; saved outputs and SVG figures reflect those runs. I have not yet independently reviewed the code and results or confirmed that I can explain them. I remain responsible for reviewing, understanding, and verifying all submitted work and for correcting any errors before submission.
 \begin{thebibliography}{1}
 \bibitem{dataset} nicapotato, ``Women’s E-Commerce Clothing Reviews,'' Kaggle, https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews.
 \end{thebibliography}
 \end{document}
+
+

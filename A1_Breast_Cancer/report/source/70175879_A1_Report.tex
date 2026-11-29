@@ -1,5 +1,6 @@
-﻿\documentclass[conference]{IEEEtran}
+﻿\documentclass[a4paper,conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
+\usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -50,7 +51,7 @@ Logistic Regression searched $C\in\{0.01,0.1,1,10,100\}$ and selected $C=1$. RBF
 \begin{table}[t]
 \caption{Search ranges and selected settings}
 \centering\scriptsize
-\begin{tabular}{lll}\toprule
+\begin{tabular}{p{1.5cm}p{2.8cm}p{1.7cm}}\toprule
 Model & Search range & Selected \\\midrule
 Logistic Regression & $C\in\{.01,.1,1,10,100\}$ & $C=1$ \\
 RBF SVM & $C\in\{.1,1,10,100\}$; $\gamma\in\{scale,.01,.1\}$ & $C=10$, $\gamma=scale$ \\
@@ -74,11 +75,14 @@ Standardized Logistic Regression coefficients rank `worst texture`, `radius erro
 \section{Conclusion}
 RBF SVM gave the best cross-validated malignant F1, while the higher-recall operating point substantially increased false alarms. Correlation pruning caused only a small CV F1 decrease in this experiment.
 \section*{AI Use Disclosure}
-I used OpenAI Codex (GPT-6) for requirements interpretation, repository setup, original code and notebook drafting, debugging, and report-source wording. AI-assisted parts include project documentation and data instructions; all Markdown and code in the A1 and B3 notebooks and analysis scripts; and the A1 and B3 report-source drafts. The A1 and B3 analysis scripts were executed in local Python 3.14.7; saved notebook outputs and SVG figures reflect those runs. I have not independently reviewed or rerun either notebook in a Jupyter kernel, and that review remains necessary before submission. I remain responsible for reviewing, understanding, and verifying all submitted work and for correcting any errors.
+I used OpenAI Codex (GPT-6) for requirements interpretation, repository setup, original code and notebook drafting, debugging, and report-source wording. AI-assisted parts include project documentation and data instructions; all Markdown and code in the A1 and B3 notebooks and analysis scripts; and the A1 and B3 report-source drafts. The A1 and B3 analysis scripts and notebooks were executed locally in Python 3.14.7 using Jupyter; saved outputs and SVG figures reflect those runs. I have not yet independently reviewed the code and results or confirmed that I can explain them. I remain responsible for reviewing, understanding, and verifying all submitted work and for correcting any errors before submission.
 \begin{thebibliography}{2}
 \bibitem{uci} W. Nick Street, W. H. Wolberg, and O. L. Mangasarian, ``Breast Cancer Wisconsin (Diagnostic) Data Set,'' UCI Machine Learning Repository, 1993, doi:10.24432/C5DW2B.
 \bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
 \end{thebibliography}
 \end{document}
+
+
+
 
 
