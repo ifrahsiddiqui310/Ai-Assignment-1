@@ -10,7 +10,7 @@ Selected graded tasks: **A1**, **B3**, and **C3**.
 |---|---|---|
 | A1 ? Breast Cancer Diagnosis | [A1 notebook](A1_Breast_Cancer/A1_notebook.ipynb) | [A1 PDF](A1_Breast_Cancer/report/70175879_A1_Report.pdf) ? [editable source](A1_Breast_Cancer/report/source/70175879_A1_Report.tex) |
 | B3 ? Clothing Review Ratings | [B3 notebook](B3_Clothing_Reviews/B3_notebook.ipynb) | [B3 PDF](B3_Clothing_Reviews/report/70175879_B3_Report.pdf) ? [editable source](B3_Clothing_Reviews/report/source/70175879_B3_Report.tex) |
-| C3 ? Image Captioning | [C3 notebook](C3_Image_Captioning/C3_notebook.ipynb) (caption analysis executed; GPU cells pending) | Pending model evaluation |
+| C3 ? Image Captioning | [C3 notebook](C3_Image_Captioning/C3_notebook.ipynb) | [C3 PDF](C3_Image_Captioning/report/70175879_C3_Report.pdf) (BLEU evaluation is not saved) |
 
 ## Data sources
 
@@ -20,6 +20,6 @@ Selected graded tasks: **A1**, **B3**, and **C3**.
 
 ## Environment and running
 
-Install direct dependencies from `requirements.txt`, then open each notebook in Jupyter and run top to bottom. A1 and B3 were executed locally in Python 3.14.7 and have saved outputs and figures. C3 caption parsing, split, vocabulary, and length EDA were executed locally. Run the C3 model cells in Google Colab or Kaggle with a CUDA GPU; feature extraction, model training and test evaluation have not yet run. Raw data, CNN caches, and model weights are excluded from Git.
+Install direct dependencies from `requirements.txt`, then open each notebook in Jupyter and run top to bottom. A1 and B3 were executed locally in Python 3.14.7 and have saved outputs and figures. C3 caption parsing, split, vocabulary, and length EDA were executed locally. A local main-folder Colab notebook records partial model training on a Tesla T4; test decoding and BLEU evaluation outputs are absent. The C3 report documents this limitation. Raw data, CNN caches, and model weights are excluded from Git.
 
-See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md). C3 training/report and GitHub publication remain pending; review all code and outputs before submission.
+See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md). C3 report is generated from the saved notebook evidence; test evaluation remains incomplete. Review all code and outputs before submission.

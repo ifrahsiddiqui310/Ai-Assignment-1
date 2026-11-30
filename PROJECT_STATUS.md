@@ -14,7 +14,7 @@
 - Created root documentation, dependency list, `.gitignore`, task directories, and dataset download instructions.
 - **A1:** Analysis and report source implemented. Notebook executed in a Jupyter kernel; six SVG figures and outputs are saved.
 - **B3:** Used the supplied Kaggle CSV. Notebook executed in a Jupyter kernel; five SVG figures, full results, ablation, 3-class results, and masked errors are saved. Raw CSV is excluded from Git.
-- **C3:** Validated the supplied Flickr8k archive and caption file; added a Colab-oriented notebook with seeded image-disjoint split, caption statistics, vocabulary, frozen ResNet feature caching, required merge decoder, spatial-attention variation, training, greedy/beam decoding and BLEU evaluation. Local data analysis cells were executed and saved.
+- **C3:** The main-folder notebook contains saved Colab/Tesla T4 outputs for dataset analysis and partial training logs (merge: 8 epochs; attention: 5 retained epochs). The C3 PDF and editable sources are generated. Test decoding/BLEU outputs, distinct-word counts, examples, and total training time are not saved.
 - AI disclosure records actual assistance and the student review still required.
 
 ## A1 result snapshot
@@ -34,17 +34,17 @@
 
 ## Remaining requirements and blockers
 - **A1/B3:** Notebook kernels ran successfully, but the student must still review and understand the outputs. Two-page A4 IEEE-style report PDFs compiled and checked with pypdf; editable TeX sources are retained. Student review remains required.
-- **C3:** The supplied `Data.zip` now validates and contains 8,091 unique images; `captions.txt` has 40,455 captions, five per image. The local notebook run confirms the 6,000 / 1,000 / 1,091 split, 7,486 pre-threshold vocabulary entries, 2,570 retained entries (min frequency 5), and caption length mean 10.82 / max 37 words. However, PyTorch/Torchvision and a local GPU are unavailable, and no Colab/Kaggle runtime link is connected. CNN feature extraction, training, BLEU evaluation, loss curves, six generated examples, and the C3 report remain unrun/unavailable.
+- **C3:** The supplied `Data.zip` now validates and contains 8,091 unique images; `captions.txt` has 40,455 captions, five per image. The local notebook run confirms the 6,000 / 1,000 / 1,091 split, 7,486 pre-threshold vocabulary entries, 2,570 retained entries (min frequency 5), and caption length mean 10.82 / max 37 words. However, PyTorch/Torchvision and a local GPU are unavailable, and no Colab/Kaggle runtime link is connected. The main-folder notebook records a cached ResNet-50 tensor and partial training logs; BLEU evaluation, decoding comparison, distinct-word count, six generated examples, and training time remain unavailable. The C3 report states these limitations.
 - Python 3.14.7 is available (course requests 3.11). NumPy, pandas, SciPy, scikit-learn, matplotlib, seaborn, Jupyter, nbformat, ipykernel, and nbclient are installed. PyTorch/Torchvision and a LaTeX compiler are not installed.
 - GitHub remote is public, contrary to the assignment's private-while-working rule. GitHub CLI is unauthenticated. No push or visibility change was made.
-- At least five meaningful commits per task, C3 model training/report, final QA, and the submission tag remain incomplete.
+- At least five meaningful commits per task, C3 test evaluation remains incomplete; final QA and the submission tag remain pending.
 
 ## Last successful validation
-- A1/B3 notebooks executed top to bottom in Jupyter kernels with saved outputs. Their notebook JSON parses; all six A1 and five B3 SVG figures parse as XML. Both reports are 2-page A4 PDFs; pypdf extracted title/student details. C3 caption/split/EDA cells executed and saved; notebook JSON validates and every Python cell parses. GPU-specific cells were not executed.
-- No C3 model training/evaluation, report PDF generation, remote push, final tag, or publication-ready claim has been made.
+- A1/B3 notebooks executed top to bottom in Jupyter kernels with saved outputs. Their notebook JSON parses; all six A1 and five B3 SVG figures parse as XML. Both reports are 2-page A4 PDFs; pypdf extracted title/student details. C3 caption/split/EDA cells executed and saved; notebook JSON validates and every Python cell parses. The task-folder local notebook GPU cells were not executed; the main-folder Colab notebook contains partial GPU training logs.
+- C3 report PDF generated and checked as a three-page A4 PDF (two pages main content plus disclosure/references); saved BLEU evaluation remains absent. No push, final tag, or publication-ready claim has been made.
 
 ## Next steps
 1. Complete GitHub device sign-in at `github.com/login/device`; verify `gh auth status`, then make the in-progress repository private before pushing.
-2. Run the C3 notebook GPU-specific cells in Colab/Kaggle with CUDA; validate training and evaluation outputs, generate six caption examples and produce the C3 report. Review A1/B3 outputs and PDFs.
+2. Run the C3 notebook GPU-specific cells in Colab/Kaggle with CUDA; complete test decoding and BLEU evaluation, generate six caption examples, then update the C3 report from the verified results. Review A1/B3 outputs and PDFs.
 4. Run final QA, then create additional meaningful commits as real milestones complete. Seek final approval before public visibility or the submission tag.
 

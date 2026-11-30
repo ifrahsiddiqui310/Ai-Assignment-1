@@ -1,0 +1,73 @@
+﻿\documentclass[a4paper,conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{cite}
+\title{C3: Image Captioning with a CNN Encoder and an LSTM Decoder}
+\author{\IEEEauthorblockN{Ifrah}\IEEEauthorblockA{Roll No. 70175879 \\ Section B \\ The University of Lahore \\ Repository: \url{https://github.com/ifrahsiddiqui310/Ai-Assignment-1}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This report documents the saved Flickr8k analysis and training evidence in the C3 notebook. The dataset split and caption preprocessing are recorded, and loss logs are available for a frozen ResNet-50 merge decoder and a spatial-attention variation. The notebook does not contain saved test BLEU or decoding outputs, so caption quality cannot yet be compared.
+\end{abstract}
+\section{Introduction}
+Image captioning maps visual content to a short natural-language sequence, requiring a model to connect objects, actions and scene context. This work prepares an image-disjoint Flickr8k experiment and records training evidence for two CNN--LSTM captioners; the retained notebook supports the data protocol and partial loss analysis, but not a measured caption-quality conclusion.
+\section{Problem Statement}
+Given an image $x$, learn a sequence model $f(x)$ that generates a descriptive caption $y$. This is supervised image-to-text sequence-to-sequence learning. The primary metric is corpus BLEU-1 through BLEU-4 against five references per test image, with image-level separation required to prevent leakage.
+\section{Dataset Used}
+Flickr8k is a collection of Flickr images paired with five human-written captions per image. The assignment specifies the Kaggle distribution by adityajn105 \cite{flickr}. Captions are lowercased, stripped of punctuation, and wrapped with \texttt{<start>} and \texttt{<end>}; no public notebook code was copied. Image files and large model/cache artifacts are not part of this report package.
+\section{Dataset Statistics}
+The saved notebook reports 8,091 images and 40,455 captions. A seeded split assigns whole images to each partition. The vocabulary is counted on training captions, with minimum frequency five; four reserved tokens are included in the reported vocabulary sizes.
+\begin{table}[!t]
+\centering\scriptsize
+\caption{Flickr8k statistics from saved notebook output.}
+\begin{tabular}{lr}\toprule
+Property & Recorded value\\\midrule
+Images / captions & 8,091 / 40,455\\
+Captions per image & 5\\
+Train / validation / test images & 6,000 / 1,000 / 1,091\\
+Vocabulary before / after threshold & 7,486 / 2,570\\
+Min. training frequency / max tokens & 5 / 39\\
+Caption words, mean $\pm$ SD & 10.82 $\pm$ 3.77\\
+Caption words, min / median / max & 1 / 10 / 37\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[!t]
+\centering\includegraphics[width=.96\columnwidth]{C3_Image_Captioning/figures/caption_length_distribution.png}
+\caption{Caption length in words, excluding start/end tokens. Axes and histogram are saved from the notebook EDA.}
+\end{figure}
+\section{Methodology}
+\subsection{Learning Setting}
+The required model uses frozen ImageNet ResNet-50 features, a dense image projection, a word embedding, an LSTM and a vocabulary prediction layer. The second model adds attention over the $7\times7$ spatial feature grid. Image features are cached; the notebook reports a cache shape of $8,091\times2,048\times7\times7$ in float16.
+\subsection{Data Split Approach}
+Images are shuffled with seed 42 and split 6,000/1,000/1,091; all five captions stay with their image. Vocabulary frequency is computed using training captions. Thus the recorded split and vocabulary protocol avoid image and vocabulary leakage.
+\subsection{Parameter Settings}
+Both decoders use 256-dimensional embeddings, 512 hidden units, Adam at $10^{-3}$, batch size 128, a 15-epoch maximum, validation-loss early stopping (patience 3), and gradient clipping at 1.0. The saved runtime identifies Google Colab, Python 3.13.16, PyTorch 2.14.1+cu130 and a Tesla T4 GPU.
+\begin{table}[!t]
+\centering\scriptsize
+\caption{Model settings and saved training log coverage.}
+\begin{tabular}{p{.7cm}p{2.3cm}p{1.2cm}}\toprule
+Model & Architecture & Log retained\\\midrule
+Merge & ResNet-50 mean feature + dense; embedding + LSTM & 8 epochs\\
+Attention & ResNet-50 spatial grid + additive attention; embedding + LSTM & 5 epochs\\
+\bottomrule\end{tabular}
+\end{table}
+\section{Results and Analysis}
+The retained stream shows the merge model's lowest logged validation loss at epoch 5 (3.0057), after which validation loss rises through the logged epoch 8 (3.0501). The spatial-attention log reaches 2.9962 at its last retained epoch (5); later epochs and final timing are not present. Figure 2 plots only these saved values.
+\begin{figure}[!t]
+\centering\includegraphics[width=.98\columnwidth]{C3_Image_Captioning/figures/loss_curves_logged.png}
+\caption{Training and validation cross-entropy from the saved notebook stream: 8 merge epochs and 5 attention epochs.}
+\end{figure}
+The test decoding cell has no saved output. Therefore BLEU-1--4 for greedy, beam-3 and beam-5, distinct-word counts, generated examples, and image-based error analysis are unavailable; these results are not inferred from loss. The assignment's comparisons of beam search, generic/repetitive captions, and errors in counting, colour, action or gender assumptions remain unanswered by the retained run. Hardware is recorded, but total training time is not. Complete evaluation is needed before drawing a model-quality conclusion.
+\section{Conclusion}
+The saved notebook establishes the image-level split, caption vocabulary and two decoder designs, with partial training logs on a Tesla T4. Because test BLEU, decoding comparisons and example captions are absent, caption quality and the effect of attention or beam width remain undetermined.
+\clearpage
+\section*{AI Use Disclosure}
+I used OpenAI Codex (GPT-6) to interpret the assignment requirements, inspect the saved notebook, draft this report and its figure, and prepare editable LaTeX. AI-assisted content includes C3 notebook code and explanations and all sections of this report. The main-folder notebook contains saved training logs for the merge model through eight epochs and the attention model through five epochs, but the test evaluation cell has no saved output; I have not independently rerun or verified these experiments or confirmed that I can explain the results. I remain responsible for reviewing, understanding and verifying the submitted work and correcting any errors.
+\begin{thebibliography}{3}
+\bibitem{flickr} H. Hodosh, P. Young, and J. Hockenmaier, ``Flickr8k: A collection of images and captions for developing and evaluating language description models,'' \emph{Journal of Artificial Intelligence Research}, vol. 47, pp. 853--899, 2013. Dataset accessed via Kaggle, \url{https://www.kaggle.com/datasets/adityajn105/flickr8k}.
+\bibitem{resnet} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conference on Computer Vision and Pattern Recognition}, 2016.
+\bibitem{showtell} K. Xu et al., ``Show, attend and tell: Neural image caption generation with visual attention,'' in \emph{Proc. International Conference on Machine Learning}, 2015.
+\end{thebibliography}
+\end{document}
